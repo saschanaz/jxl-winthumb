@@ -138,6 +138,7 @@ impl IPropertyStore_Impl for JXLPropertyStore_Impl {
 
 impl IPropertyStoreCapabilities_Impl for JXLPropertyStore_Impl {
     fn IsPropertyWritable(&self, _key: *const PROPERTYKEY) -> HRESULT {
-        WINCODEC_ERR_UNSUPPORTEDOPERATION
+        // https://learn.microsoft.com/en-us/windows/win32/api/propsys/nf-propsys-ipropertystorecapabilities-ispropertywritable
+        S_FALSE
     }
 }
