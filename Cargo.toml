@@ -16,6 +16,7 @@ log = "0.4.27"
 windows-core = "0.62.2"
 winreg = "0.56.0"
 jxl = "0.8.0"
+rayon = "1.12.0"
 
 [dependencies.windows]
 version = "0.62.2"

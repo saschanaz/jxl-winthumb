@@ -314,6 +314,7 @@ dependencies = [
  "criterion",
  "jxl",
  "log",
+ "rayon",
  "simple-logging",
  "windows",
  "windows-core",

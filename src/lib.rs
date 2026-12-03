@@ -31,6 +31,9 @@ mod guid;
 mod properties;
 pub use properties::JXLPropertyStore;
 
+mod runner;
+use runner::RayonParallelRunner;
+
 pub struct DecodedResult {
     reader: BufReader<WinStream>,
     decoder: JxlDecoder,
@@ -58,7 +61,11 @@ pub(crate) fn process_until(
 ) -> windows::core::Result<Event> {
     loop {
         let event = decoder
-            .process(input, buffers.as_deref_mut(), None)
+            .process(
+                input,
+                buffers.as_deref_mut(),
+                Some(&mut RayonParallelRunner),
+            )
             .map_err(jxl_error(WINCODEC_ERR_BADIMAGE))?;
         if until(&event) {
             return Ok(event);
