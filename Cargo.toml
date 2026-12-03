@@ -1,6 +1,6 @@
 [package]
 name = "jxl-winthumb"
-version = "0.2.14"
+version = "0.3.0"
 authors = ["Kagami Sascha Rosylight <saschanaz@outlook.com>"]
 edition = "2024"
 repository = "https://github.com/saschanaz/jxl-winthumb"
@@ -12,7 +12,7 @@ crate-type = ["rlib", "cdylib"]
 
 [dependencies]
 simple-logging = "2.0.2"
-log = "0.4.27"
+log = "0.4.35"
 windows-core = "0.62.2"
 winreg = "0.56.0"
 jxl = "0.8.0"
@@ -40,7 +40,7 @@ name = "benchmark"
 harness = false
 
 [build-dependencies]
-winresource = "0.1.23"
+winresource = "0.1.34"
 
 # The profile that 'dist' will build with
 [profile.dist]
