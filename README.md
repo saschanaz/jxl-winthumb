@@ -4,19 +4,20 @@ A JPEG XL (*.jxl) WIC decoder to render thumbnails on Windows File Explorer or v
 
 ## How to install
 
-1. Download the dll file from https://github.com/saschanaz/jxl-winthumb/releases
-   1. ARM 64bit Windows gets `_aarch64.dll`
-   2. Intel/AMD 64bit Windows gets `_x86_64.dll`
-   3. Intel/AMD 32bit Windows gets `_i686.dll`
+1. Download the zip file from https://github.com/saschanaz/jxl-winthumb/releases
+   1. ARM 64bit Windows gets `-aarch64-*.zip`
+   2. Intel/AMD 64bit Windows gets `-x86_64-*.zip`
+   3. Intel/AMD 32bit Windows gets `-i686-*.zip`
+1. Extract the dll file
 1. Open a terminal window as administrator
-1. Move to your download directory
-1. `regsvr32 jxl_winthumb_(arch).dll`, or to uninstall, `regsvr32 /u jxl_winthumb_(arch).dll`.
+1. Move to the directory where the file is extracted to
+1. `regsvr32 jxl_winthumb.dll`, or to uninstall, `regsvr32 /u jxl_winthumb.dll`.
 
 You might need to restart `explorer.exe` or any programs that use the dll before updating it. Get the list of such programs using `tasklist /m jxl_winthumb.dll` and kill them e.g. with `taskkill /f /im explorer.exe && start explorer.exe`.
 
 ## Build environment
 
-Use the stable Rust toolchain. Current toolchain as of 26th February 2024 is 1.75.0.
+Use the stable Rust toolchain. Current toolchain as of 3rd December 2026 is 1.100.1.
 
 ## Helpful resources
 
