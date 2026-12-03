@@ -17,8 +17,9 @@ use windows::Win32::{
 };
 use windows::core::{GUID, HRESULT, HSTRING, Interface, PCWSTR, Ref, implement};
 
+use crate::process_until;
 use crate::winstream::WinStream;
-use jxl_oxide::JxlImage;
+use jxl::api::{Event, JxlDecoder, JxlDecoderOptions};
 
 #[implement(
     Windows::Win32::UI::Shell::PropertiesSystem::IInitializeWithStream,
@@ -47,19 +48,17 @@ impl JXLPropertyStore {
 impl IInitializeWithStream_Impl for JXLPropertyStore_Impl {
     fn Initialize(&self, pstream: Ref<IStream>, _grfmode: u32) -> windows::core::Result<()> {
         let stream = WinStream::from(pstream.ok()?);
-        let reader = BufReader::new(stream);
+        let mut reader = BufReader::new(stream);
 
-        let image = JxlImage::builder().read(reader).map_err(|err| {
-            windows::core::Error::new(WINCODEC_ERR_BADIMAGE, format!("{:?}", err))
+        let mut decoder = JxlDecoder::new(JxlDecoderOptions::default());
+        process_until(&mut decoder, &mut reader, None, |event| {
+            *event == Event::BasicInfo
         })?;
-
-        let (width, height, _left, _top) = image.image_header().metadata.apply_orientation(
-            image.image_header().size.width,
-            image.image_header().size.height,
-            0,
-            0,
-            false,
-        );
+        let Some(basic_info) = decoder.basic_info() else {
+            return Err(WINCODEC_ERR_NOTINITIALIZED.into());
+        };
+        let width = basic_info.size.0 as u32;
+        let height = basic_info.size.1 as u32;
 
         unsafe {
             PSCreateMemoryPropertyStore(
