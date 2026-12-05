@@ -75,3 +75,17 @@ fn property_store() {
         assert_eq!(value.to_string(), expected, "Get {name} property");
     }
 }
+
+#[test]
+fn get_frame_count() {
+    let mem = std::fs::read("tests/clock.jxl").expect("Read the test file");
+    let stream = unsafe { SHCreateMemStream(Some(&mem[..])) }.expect("Create an IStream");
+    let decoder: IWICBitmapDecoder = JXLWICBitmapDecoder::default().into();
+    unsafe { decoder.Initialize(&stream, WICDecodeOptions(0)) }.expect("Initialize the decoder");
+    let frame_count = unsafe { decoder.GetFrameCount() }.expect("Get the frame count");
+    assert_eq!(frame_count, 40, "Expected 40 frames");
+
+    unsafe { decoder.GetFrame(39) }.expect("Get the last frame");
+    let no_frame = unsafe { decoder.GetFrame(40) }.is_err();
+    assert!(no_frame, "Getting a nonexistent frame should fail");
+}
